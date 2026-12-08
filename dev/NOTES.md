@@ -3,12 +3,19 @@
 - Kit level: 166 (tarball sha256 `5871d9a191e9ada33dfbea53258154688d581a043a337ff053b93be349d6d856`)
 - Slug: `u-neon-autonomous-fastest-prefix-finder-in-node-22-4debc7f7`
 - Anchor: `b89e8d5` (drand round 34649443, wallet `44gd2f3CHvX3oAF9cqpGUojb8HMZi9eGncfm2t8sC6P3`)
-- Commit: TBD (filled in commit 2 below; hand-back carries the pushed SHA)
+- Commit: `3b5372a` (code) + this NOTES update (commit 2; hand-back carries
+  the pushed SHA)
 - Grade-local (`--driver process`, worktree aa5d614e64e9): 5/5 passed,
   100/100 points, `passed: 1`, L1 regrade reproduced byte for byte,
   result_sha256 `c77e2732c02311b2d98582ce5d93eafe119d1713855455e2cbae0bf7544cf08a`
-- Kit check: TBD (see below — `check` needs a transcripts bundle, which
-  the coordinator builds at submit time; attempted without one, result noted)
+- Kit check (`check --kit . --repo <repo>`, no transcripts): on the
+  committed code, entrypoint PASSES ("main.ts at the root selects node22");
+  7 passed, 1 failed (`transcripts_present` — no bundle supplied, the
+  coordinator builds it at submit time), 15 skipped, 3 checked at
+  submission. (Pre-commit run failed entrypoint only because HEAD had no
+  main.ts yet.) The `check` output also notes the anchor wallet
+  44gd2f3CHvX3oAF9cqpGUojb8HMZi9eGncfm2t8sC6P3 must be on the submitting
+  account — coordinator's submit-time concern, not the builder's.
 - 64 MiB stress: 63,100,000 B input, 100k lines sharing a 600-char prefix —
   1,730 ms wall, deterministic across 2 runs, direct check ok, answer is
   the 600-char common prefix with count 100000 (harness `--stress`, 16/16)
